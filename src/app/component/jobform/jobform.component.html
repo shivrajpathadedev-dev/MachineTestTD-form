@@ -1,0 +1,104 @@
+
+<div class="container mt-2">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <h2 class="text-center mt-2"><strong>Job Application Form</strong></h2>
+                <div class="card-body">
+                    <form #jobform="ngForm" (ngSubmit)="onSubmit()">
+                        <div class="form-group">
+                            <label for="FullName">Full Name</label>
+                            <input type="text" class="form-control" name="FullName" #FullName="ngModel" ngModel required>
+                            <strong class="text-danger" *ngIf="FullName.touched&&FullName.hasError('required')">
+                                Full Name is required!.
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Email">Email</label>
+                            <input type="text" 
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                            class="form-control" name="Email" #Email="ngModel" ngModel required>
+                            <strong class="text-danger" *ngIf="Email.touched&&Email.hasError('required')">
+                                Email is required!.
+                            </strong>
+                              <strong class="text-danger" *ngIf="Email.dirty&&Email.hasError('pattern')">
+                                Email Pattern is required!.
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="MobileNumber">Mobile Number</label>
+                            <input type="text" 
+                            pattern="^[6-9][0-9]{9}$"
+                            class="form-control" name="MobileNumber" #MobileNumber="ngModel" ngModel required>
+                            <strong class="text-danger" *ngIf="MobileNumber.touched&&MobileNumber.hasError('required')">
+                                Mobile Number is required!.
+                            </strong>
+                              <strong class="text-danger" *ngIf="MobileNumber.dirty&&MobileNumber.hasError('pattern')">
+                                Mobile Number Pattern is required!.
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Experience">Experience</label>
+                            <select type="text" 
+                            class="form-control" name="Experience" #Experience="ngModel" ngModel required>
+                        <option value="0-1years">0-1years</option>    
+                        <option value="1-2years">1-2years</option>    
+                        <option value="3-4years">3-4years</option>      
+                        </select>
+                            <strong class="text-danger" *ngIf="Experience.touched&&Experience.hasError('required')">
+                                Experience is required!.
+                            </strong>
+                             
+                        </div>
+                        <div class="form-group">
+                            <label for="Skills">Skills</label>
+                            <select type="check" 
+                            class="form-control" name="Skills" #Skills="ngModel" ngModel required>
+                        <option value="angular">Angular</option>    
+                        <option value="Html">HTML</option>    
+                        <option value="css">CSS</option>  
+                      
+                        </select>
+                            <strong class="text-danger" *ngIf="Skills.touched&&Skills.hasError('required')">
+                                Skills is required!.
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="url">Resume URL</label>
+                            <input type="text"
+                            pattern = "/^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\- ./?%&=]*)?$/"
+                            class="form-control" name="url" #url="ngModel" ngModel required>
+                            <strong class="text-danger" *ngIf="url.touched&&url.hasError('required')">
+                                Resume URL is required!.
+                            </strong>
+
+                            <strong class="text-danger" *ngIf="url.dirty&& url.hasError('pattern')">
+                                Resume URL Pattern is required!.
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ExpectedSalary">Expected Salary</label>
+                            <input type="number" min="10001" class="form-control" name="ExpectedSalary" #ExpectedSalary="ngModel" ngModel required>
+                            <strong class="text-danger" *ngIf="ExpectedSalary.touched&&ExpectedSalary.hasError('required')">
+                                Expected Salary is required!.
+                            </strong>
+                            <strong class="text-danger" *ngIf="ExpectedSalary.dirty&&ExpectedSalary.hasError('min')">
+                                Expected Salary greater than 10000 is required!.
+                            </strong>
+                               
+                        </div>
+                        <div>
+                            <button mat-raised-button color="primary" class="w-100">Submit</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
